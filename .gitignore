@@ -1,0 +1,38 @@
+# General
+node_modules/
+*.log
+npm-debug.log*
+Thumbs.db
+.DS_Store
+
+# Env variables
+.env
+.env.*
+!.env.example
+*secret*
+*credentials*
+*token*
+*.gpg
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+*.trace.zip
+**/storageState.json
+*cookies*.json
+*.har
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.csr
+*.jks
+*.keystore
