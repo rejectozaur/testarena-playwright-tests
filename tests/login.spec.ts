@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../page-objects/pages/login.page';
 import { userCredentials } from '../test-data/login.data';
+import { TopNavbar } from '../page-objects/components/navbar.component';
 
 let loginPage: LoginPage;
 
@@ -26,10 +27,11 @@ test.describe("User can't log in", () => {
 
 test('User logs in successfully with valid credentials', async ({ page }) => {
   const { validUser } = userCredentials;
+  const topNavbar = new TopNavbar(page);
   await loginPage.fillForm(validUser.email, validUser.password);
   await loginPage.submitForm();
   await page.waitForURL('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.user-info')).toContainText(validUser.email); // TODO upgrade this
+  await expect(topNavbar.userProfileLink).toContainText(validUser.email); // TODO upgrade this
 });
 
 // TODO blocked account
