@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../page-objects/pages/login.page';
 import { userCredentials } from '../test-data/login.data';
-import { TopNavbar } from '../page-objects/components/navbar.component';
+import { TopNavbar } from '../page-objects/components/topNavbar.component';
 
 let loginPage: LoginPage;
 
