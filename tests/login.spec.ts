@@ -1,12 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../page-objects/pages/login.page';
+import { test, expect } from '../fixtures/pageObjects.fixture';
 import { userCredentials } from '../test-data/login.data';
-import { TopNavbar } from '../page-objects/components/topNavbar.component';
-
-let loginPage: LoginPage;
 
 test.beforeEach(async ({ page }) => {
-  loginPage = new LoginPage(page);
   await page.goto('/zmien_jezyk/en_US');
   await page.goto('/login', { waitUntil: 'domcontentloaded' });
 });
@@ -14,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 // NOTE for tech recruiters: the free application I test here has CAPTCHA, but submitting invalid/empty credentials still throws expected validation errors. I cannot try bypassing CAPTCHA, without violating terms of its use.
 test.describe("User can't log in", () => {
   for (const { name, email, password, expectedErrors } of userCredentials.invalidLogins) {
-    test(`with ${name}`, async ({ page }) => {
+    test(`with ${name}`, async ({ page, loginPage }) => {
       await loginPage.fillForm(email, password);
       await loginPage.submitForm();
       await page.waitForURL('/login_proccess', { waitUntil: 'domcontentloaded' });
@@ -25,13 +20,12 @@ test.describe("User can't log in", () => {
   }
 });
 
-test('User logs in successfully with valid credentials', async ({ page }) => {
+test('User logs in successfully with valid credentials', async ({ page, loginPage, topNavbar }) => {
   const { validUser } = userCredentials;
-  const topNavbar = new TopNavbar(page);
   await loginPage.fillForm(validUser.email, validUser.password);
   await loginPage.submitForm();
   await page.waitForURL('/', { waitUntil: 'domcontentloaded' });
-  await expect(topNavbar.userProfileLink).toContainText(validUser.email); // TODO upgrade this
+  await expect(topNavbar.userProfileLink).toContainText(validUser.email);
 });
 
 // TODO blocked account
