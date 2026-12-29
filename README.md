@@ -6,7 +6,7 @@ End-to-end tests for [TestArena](http://testarena.pl/demo), a free test manageme
 
 ## Getting started
 
-You need the Node.js version given in `package.json` (`engines`) and a TestArena demo account. Owners provide credentials [here](http://beta.demo.testarena.pl/).
+You need the Node.js version given in `package.json` (`engines`) and a TestArena demo account. Owners provide credentials [here](http://testarena.pl/demo).
 
 ```bash
 npm ci
